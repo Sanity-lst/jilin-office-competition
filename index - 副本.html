@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>吉林省大学生办公软件大赛报名</title>
+    <!-- 引入 Google Fonts 字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4facfe;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.2);
+            transform: scale(1.01);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>吉林省大学生办公软件大赛</h1>
+            <p style="margin-top: 10px; opacity: 0.9;">Jilin Province University Office Software Competition</p>
+        </div>
+        <form id="registrationForm" class="form-body">
+            <!-- 姓名 -->
+            <div class="form-group">
+                <label for="name">姓名 <span style="color: red;">*</span></label>
+                <input type="text" id="name" name="name" placeholder="请输入您的真实姓名" required />
+            </div>
+
+            <!-- 学校 -->
+            <div class="form-group">
+                <label for="school">学校 <span style="color: red;">*</span></label>
+                <input type="text" id="school" name="school" placeholder="例如：吉林大学" required />
+            </div>
+
+            <!-- 学院 -->
+            <div class="form-group">
+                <label for="college">学院 <span style="color: red;">*</span></label>
+                <input type="text" id="college" name="college" placeholder="例如：计算机科学与技术学院" required />
+            </div>
+
+            <!-- 年级 -->
+            <div class="form-group">
+                <label for="grade">年级 <span style="color: red;">*</span></label>
+                <select id="grade" name="grade" required>
+                    <option value="" disabled selected>请选择年级</option>
+                    <option value="大一">大一</option>
+                    <option value="大二">大二</option>
+                    <option value="大三">大三</option>
+                    <option value="大四">大四</option>
+                    <option value="研究生">研究生</option>
+                </select>
+            </div>
+
+            <!-- 学号 -->
+            <div class="form-group">
+                <label for="studentId">学号 <span style="color: red;">*</span></label>
+                <input type="text" id="studentId" name="studentId" placeholder="请输入您的学号" required />
+            </div>
+
+            <!-- 电话号码 (新增) -->
+            <div class="form-group">
+                <label for="phone">电话号码 <span style="color: red;">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="请输入11位手机号" pattern="[0-9]{11}" maxlength="11" required />
+            </div>
+
+            <button type="submit" class="submit-btn">提交报名信息</button>
+        </form>
+        <div id="successMessage" class="success-message">
+            报名成功！感谢您的参与，请保持电话畅通。
+        </div>
+    </div>
+
+    <script>
+        // 初始化数据存储
+        let allData = JSON.parse(localStorage.getItem('jilin_competition_data') || '[]');
+
+        // 监听表单提交
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 获取值
+            const data = {
+                name: document.getElementById('name').value,
+                school: document.getElementById('school').value,
+                college: document.getElementById('college').value,
+                grade: document.getElementById('grade').value,
+                studentId: document.getElementById('studentId').value,
+                phone: document.getElementById('phone').value,
+                time: new Date().toLocaleString()
+            };
+
+            // 存入数组
+            allData.push(data);
+
+            // 保存到 LocalStorage
+            localStorage.setItem('jilin_competition_data', JSON.stringify(allData));
+
+            // 提示成功
+            document.getElementById('successMessage').style.display = 'block';
+            this.reset();
+
+            // 3秒后隐藏提示
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        });
+
+        // 导出数据为 CSV 的函数 (管理员在控制台调用)
+        function exportData() {
+            if (allData.length === 0) {
+                alert("暂无数据！");
+                return;
+            }
+
+            const csvRows = [
+                ['姓名', '学校', '学院', '年级', '学号', '电话', '提交时间'].join(',')
+            ];
+            
+            allData.forEach(item => {
+                const row = [item.name, item.school, item.college, item.grade, item.studentId, item.phone, item.time];
+                csvRows.push(row.join(','));
+            });
+
+            const csvString = '\uFEFF' + csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", "办公软件大赛报名数据.csv");
+            link.click();
+        }
+    </script>
+</body>
+</html>
